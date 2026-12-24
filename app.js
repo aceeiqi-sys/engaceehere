@@ -18,7 +18,13 @@ globe.addEventListener('pointermove',e=>{if(e.pointerType!=='touch'){const r=glo
 function endDrag(){if(drag?.moved)lastDrag=Date.now();drag=null}globe.addEventListener('pointerup',endDrag);globe.addEventListener('pointercancel',endDrag);globe.addEventListener('pointerleave',()=>{pointerX=0;pointerY=0;if(!drag?.moved)endDrag()});globe.addEventListener('wheel',e=>{e.preventDefault();dragX-=e.deltaX*.7;dragY-=e.deltaY*.45},{passive:false});
 for(let k=0;k<17;k++){let f=FILMS[k],c=document.createElement('article');c.className='film-card'+([0,5,10,15].includes(k)?' tall':'');let panes=document.createElement('div');panes.className='panes';let ids=[k*4,k*4+1,k*4+2,k*4+3].filter(i=>!omitted.has(i)).slice(0,3);if(k===14)ids=[57,58,68];ids.forEach(i=>panes.append(shot(i)));if(ids.length===2)panes.lastElementChild.style.gridRow='span 2';c.append(panes);let title=document.createElement('div');title.className='card-title';let small=document.createElement('div');small.className='eyebrow';small.textContent=k===14?'PERSONAL / 02 FILMS':'FILM / '+String(k+1).padStart(2,'0');title.append(small,document.createTextNode(f.name));c.append(title);rail.append(c)}
 for(let i=0;i<2;i++){let g=document.createElement('div');g.className='logo-group';['logo1.png','logo2.png','logo3.png','logo4.png','logo5.png','murano.png'].forEach((v,j)=>{let img=document.createElement('img');img.src=v;img.alt=['DAMAC','Park View','Downtown City','Al Hayat Towers','Amwaj','Murano'][j];g.append(img)});if(i)g.setAttribute('aria-hidden','true');$('#logos').append(g)}
-$('#prev').onclick=()=>rail.scrollBy({left:-rail.clientWidth*.8,behavior:'smooth'});$('#next').onclick=()=>rail.scrollBy({left:rail.clientWidth*.8,behavior:'smooth'});
+function flipWork(direction){
+ const first=rail.querySelector('.film-card');if(!first)return;
+ const st=getComputedStyle(rail),step=first.getBoundingClientRect().width+parseFloat(st.columnGap||'0'),cols=parseInt(st.getPropertyValue('--rail-cols'),10)||1;
+ const next=(Math.round(rail.scrollLeft/step)+direction*cols)*step;
+ rail.scrollTo({left:Math.max(0,Math.min(rail.scrollWidth-rail.clientWidth,next)),behavior:reduced?'auto':'smooth'});
+}
+$('#prev').onclick=()=>flipWork(-1);$('#next').onclick=()=>flipWork(1);
 let atmosphereToken=0;
 function syncAtmosphere(){
  const token=++atmosphereToken,day=$('.day-world'),night=$('.night-world'),portraitDay=$('.day-portrait'),portraitNight=$('.night-portrait');

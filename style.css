@@ -13,3 +13,13 @@
 /* Transforms are calculated frame by frame; easing them again causes wrap jumps and overlap. */
 .tile{transition:background .3s!important}
 @media(min-width:761px){.day-portrait{mask-image:linear-gradient(90deg,transparent,#000 18%)}}
+
+/* The visible rail contains only whole columns at each resting position. */
+.client-strip{margin:0 3vw 25px}
+.client-strip .logo-label{margin:0 0 8px}
+.client-strip .marquee{margin:0 -3vw}
+#rail{--rail-cols:3;--rail-gap:9px;gap:var(--rail-gap);grid-auto-columns:calc((100% - 18px)/3);scroll-snap-type:x mandatory;scroll-padding-inline:0;min-width:0}
+#rail .film-card{min-width:0;scroll-snap-align:start}
+@media(min-width:1550px){#rail{--rail-cols:4;grid-auto-columns:calc((100% - 27px)/4)}}
+@media(min-width:761px) and (max-width:1050px){#rail{--rail-cols:2;grid-auto-columns:calc((100% - 9px)/2)}}
+@media(max-width:760px){#rail{--rail-cols:1;grid-auto-columns:100%}.client-strip{margin:0 2px 19px}.client-strip .marquee{margin:0 -2px}}
