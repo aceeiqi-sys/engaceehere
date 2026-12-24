@@ -54,3 +54,6 @@
   main:has(#about.active)>.pagebar>a,
   main:has(#about.active)>.pagebar>button{pointer-events:auto}
 }
+
+/* Color grade is applied once to the shared atlas instead of compositing every tile. */
+html.shared-atlas-filter[data-mode=dark] .tile canvas,html.shared-atlas-filter[data-mode=dark] .film-card canvas{filter:none}
