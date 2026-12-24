@@ -31,3 +31,12 @@
 /* Center the page label geometrically, independent of asymmetric controls. */
 #page-title{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;white-space:nowrap;font-size:.70rem;font-weight:600;letter-spacing:.16em;color:var(--ink);z-index:1;pointer-events:none}
 @media(max-width:350px){#page-title{font-size:.65rem;letter-spacing:.11em}}
+
+/* Retain the original card dimensions and insets; the actual scrolling
+   viewport spans the screen, so no internal clipping edge is visible. */
+#rail{--rail-inset:2.3vw;position:relative;box-sizing:border-box;margin-inline:calc(-1 * var(--rail-inset));width:calc(100% + 2 * var(--rail-inset));padding-inline:var(--rail-inset);scroll-padding-inline:var(--rail-inset);scrollbar-width:none;-ms-overflow-style:none}
+#rail::-webkit-scrollbar{display:none;width:0;height:0}
+#rail.settled .film-card.outside-rest{opacity:0;pointer-events:none}
+#rail .film-card{transition:opacity .16s ease}
+#rail:not(.settled) .film-card{transition:none}
+@media(max-width:760px){#rail{--rail-inset:13px}}
