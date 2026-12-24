@@ -24,7 +24,6 @@
 @media(min-width:761px) and (max-width:1050px){#rail{--rail-cols:2;grid-auto-columns:calc((100% - 9px)/2)}}
 @media(max-width:760px){#rail{--rail-cols:1;grid-auto-columns:100%}.client-strip{margin:0 2px 19px}.client-strip .marquee{margin:0 -2px}}
 
-/* Full-bleed rail: cards leave only through the actual viewport edge. */
-#rail{margin-inline:-2.3vw;width:calc(100% + 4.6vw);scrollbar-width:none;-ms-overflow-style:none;padding-bottom:0}
-#rail::-webkit-scrollbar{display:none;width:0;height:0}
-@media(max-width:760px){#rail{margin-inline:-13px;width:calc(100% + 26px)}}
+/* Editorial heading: a confident weight, tight optical spacing and responsive size. */
+.work-head h2{font-family:Manrope,Arial,sans-serif;font-size:clamp(30px,3.35vw,48px);font-weight:650;letter-spacing:-.06em;line-height:1.08;margin:5px 0 0}
+@media(max-width:760px){.work-head h2{font-size:clamp(27px,6.7vw,36px);letter-spacing:-.055em}}
